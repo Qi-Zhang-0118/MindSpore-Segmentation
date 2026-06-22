@@ -1,0 +1,34 @@
+/**
+ * To download necessary model files from Server.
+ */
+
+// DeepLabV3 - 21-class semantic segmentation (PASCAL VOC)
+def targetDeeplabv3File = "src/main/assets/model/deeplabv3.ms"
+def deeplabv3Url = "https://download.mindspore.cn/model_zoo/official/lite/deeplabv3_lite/deeplabv3.ms"
+
+task downloadDeeplabv3Model(type: DownloadUrlTask) {
+    doFirst {
+        println "Downloading ${deeplabv3Url}"
+    }
+    sourceUrl = "${deeplabv3Url}"
+    target = file("${targetDeeplabv3File}")
+}
+
+if (file("src/main/assets/model/deeplabv3.ms").exists()) {
+    downloadDeeplabv3Model.enabled = false
+}
+
+preBuild.dependsOn downloadDeeplabv3Model
+
+class DownloadUrlTask extends DefaultTask {
+    @Input
+    String sourceUrl
+
+    @OutputFile
+    File target
+
+    @TaskAction
+    void download() {
+        ant.get(src: sourceUrl, dest: target)
+    }
+}

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Segmentation</string>
+    <string name="explain_title">使用说明</string>
+    <string name="explain_segmentation">
+        语义分割功能使用 DeepLabV3 模型，可以将图像中的每个像素分类为 21 个类别之一。\n\n
+        使用方法：\n
+        1. 点击「相册」选择图片，或点击「拍照」拍摄照片\n
+        2. 点击「执行」进行语义分割\n
+        3. 点击「叠加」查看原图与分割结果的叠加效果\n\n
+        支持识别的类别包括：背景、飞机、自行车、鸟、船、瓶子、公交车、汽车、猫、椅子、牛、餐桌、狗、马、摩托车、人、盆栽、羊、沙发、火车、电视等。
+    </string>
+    <string name="toast_original">请先选择图片</string>
+    <string name="toast_execute_fail">分割执行失败</string>
+    <string name="toast_model_run">正在执行分割，请稍候</string>
+    <string name="no_pic_neededSave">没有可保存的图片</string>
+    <string name="save_success">保存成功</string>
+</resources>

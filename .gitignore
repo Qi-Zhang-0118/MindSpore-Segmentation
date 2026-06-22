@@ -1,0 +1,22 @@
+# Android build artifacts
+*/build/
+.gradle/
+*.apk
+*.aab
+
+# CMake cache
+.cxx/
+
+# IDE
+.idea/
+*.iml
+
+# Local config
+local.properties
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
